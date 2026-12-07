@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07151b">
   <title>Product recommendations — Dishank Jain</title>
-  <meta name="description" content="A purchase-history recommender that distinguishes repeat demand from one unusually large order.">
+  <meta name="description" content="A purchase-history recommender using cosine similarity and order-frequency ranking.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
   <script src="../../static/portfolio/navigation.js"></script>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=section-5">
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-1">
   
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header scrolled">
     <div class="header-inner">
-      <span class="observatory-mark" aria-hidden="true"><svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-</span>
+      <a class="observatory-mark" href="../../#top" aria-label="Portfolio home"><svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+<span class="header-label">Engineering portfolio</span></a>
       <div class="site-menu">
         <button class="menu-toggle" type="button" popovertarget="site-menu-panel"
                 aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false">
-          <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
         <div class="menu-sheet" id="site-menu-panel" popover="auto">
           <nav class="main-nav" aria-label="Main navigation">
@@ -49,7 +49,8 @@
     <h1 id="study-title">Product recommendations</h1>
     
 <div class="project-detail">
-  <p class="case-lead">A purchase-history recommender that distinguishes repeat demand from one unusually large order.</p>
+  <p class="case-lead">A purchase-history recommender using cosine similarity and order-frequency ranking.</p>
+  <dl class="case-summary"><div><dt>Project type</dt><dd>Applied ML project</dd></div><div><dt>Evidence and scope</dt><dd>Developed on approximately 188K sales records; excludes products a customer has already purchased.</dd></div></dl>
   
   <p>I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought. Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased.</p>
   
@@ -62,24 +63,21 @@
 
   <footer>
     <div class="shell">
-      <a class="brand" href="../../#top">
-        <svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-<span>Dishank Jain</span>
-      </a>
-      <a class="return" href="#top">Back to the surface</a>
+      <span>Dishank Jain · AI engineering</span>
+      <a class="return" href="#top">Back to top</a>
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=abby-4">
-<div class="guide-dock" data-guide data-state="docked" data-home="../../" data-project="recommendations" hidden>
-  <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s robo assistant">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-1">
+<div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="recommendations" hidden>
+  <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">
     <span class="guide-launch-text" aria-hidden="true">Ask Abby</span>
   </button>
   <section class="guide-panel" id="guide-panel" role="dialog" aria-labelledby="guide-title" hidden>
     <header class="guide-head">
       <img class="guide-emblem" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="48" height="48">
-      <div><h2 id="guide-title">Abby</h2><p>Dishank’s robo assistant</p></div>
+      <div><h2 id="guide-title">Abby</h2><p>Dishank’s portfolio assistant</p></div>
       <button class="guide-close" type="button" aria-label="Close chat with Abby"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </header>
     <div class="guide-scroll" tabindex="0" role="region" aria-label="Conversation">
@@ -98,8 +96,8 @@
   </section>
 </div>
 
-<script defer src="../../static/portfolio/concierge-engine.js?v=abby-4"></script>
-<script defer src="../../static/portfolio/chat-ui.js?v=abby-4"></script>
+<script defer src="../../static/portfolio/concierge-engine.js?v=professional-1"></script>
+<script defer src="../../static/portfolio/chat-ui.js?v=professional-1"></script>
 
 </body>
 </html>
