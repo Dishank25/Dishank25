@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07151b">
+  <meta name="theme-color" content="#f7f9fa">
   <title>Product recommendations — Dishank Jain</title>
   <meta name="description" content="A purchase-history recommender using cosine similarity and order-frequency ranking.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
-  <script src="../../static/portfolio/navigation.js"></script>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-1">
+  <script src="../../static/portfolio/navigation.js?v=professional-2"></script>
+  <link rel="preload" href="../../static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-2">
   
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header scrolled">
     <div class="header-inner">
-      <a class="observatory-mark" href="../../#top" aria-label="Portfolio home"><svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-<span class="header-label">Engineering portfolio</span></a>
+      <a class="observatory-mark" href="../../#top" aria-label="Abyssal Observatory home"><svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+<span class="header-label">Abyssal Observatory</span></a>
       <div class="site-menu">
         <button class="menu-toggle" type="button" popovertarget="site-menu-panel"
                 aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false">
@@ -52,7 +53,9 @@
   <p class="case-lead">A purchase-history recommender using cosine similarity and order-frequency ranking.</p>
   <dl class="case-summary"><div><dt>Project type</dt><dd>Applied ML project</dd></div><div><dt>Evidence and scope</dt><dd>Developed on approximately 188K sales records; excludes products a customer has already purchased.</dd></div></dl>
   
-  <p>I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought. Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased.</p>
+  
+    <section class="case-section"><h2>Retrieval approach</h2><p>I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought.</p></section><section class="case-section"><h2>Ranking decision</h2><p>Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased.</p></section>
+  
   
   <p class="case-tags">Collaborative filtering, Cosine similarity, Ranking</p>
   
@@ -68,7 +71,7 @@
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-1">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-2">
 <div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="recommendations" hidden>
   <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">
