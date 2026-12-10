@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#101f25">
   <title>Veterinary document extraction — Dishank Jain</title>
   <meta name="description" content="A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
-  <script src="../../static/portfolio/navigation.js?v=professional-2"></script>
+  <script src="../../static/portfolio/navigation.js?v=editorial-3"></script>
   <link rel="preload" href="../../static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-2">
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=editorial-3">
   
 </head>
 <body>
@@ -51,11 +51,21 @@
     
 <div class="project-detail">
   <p class="case-lead">A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.</p>
-  <dl class="case-summary"><div><dt>Project type</dt><dd>Applied AI project</dd></div><div><dt>Evidence and scope</dt><dd>Validated record types are exported to separate Excel sheets for review.</dd></div></dl>
+  <dl class="case-summary">
+    <div><dt>Project type</dt><dd>Applied AI project</dd></div>
+    <div><dt>My contribution</dt><dd>PDF record extraction, field validation and separate Excel exports for pet, treatment and follow-up data.</dd></div>
+    <div><dt>Evidence and scope</dt><dd>Validated record types are exported to separate Excel sheets for review.</dd></div>
+  </dl>
   
   
     <section class="case-section"><h2>Problem</h2><p>A veterinary document can hold a pet’s details, its treatment, and its next follow-up in the same file.</p></section><section class="case-section"><h2>Implementation and review</h2><p>I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again.</p></section>
   
+  
+  
+    <section class="case-section case-limitations">
+      <h2>Scope and limitations</h2>
+      <p>The exported workbook supports review against the original PDF. Field validation checks the output structure; extraction accuracy is not benchmarked in this case study.</p>
+    </section>
   
   <p class="case-tags">Python, FastAPI, PDF extraction, Structured outputs</p>
   
@@ -71,7 +81,7 @@
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-2">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=editorial-3">
 <div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="veterinary-records" hidden>
   <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">

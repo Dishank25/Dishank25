@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#101f25">
   <title>Terminal Tic-Tac-Toe — Dishank Jain</title>
   <meta name="description" content="A terminal game built with Python’s standard library and a simple computer opponent.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
-  <script src="../../static/portfolio/navigation.js?v=professional-2"></script>
+  <script src="../../static/portfolio/navigation.js?v=editorial-3"></script>
   <link rel="preload" href="../../static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-2">
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=editorial-3">
   
 </head>
 <body>
@@ -51,17 +51,32 @@
     
 <div class="project-detail">
   <p class="case-lead">A terminal game built with Python’s standard library and a simple computer opponent.</p>
-  <dl class="case-summary"><div><dt>Project type</dt><dd>Early Python exercise</dd></div><div><dt>Evidence and scope</dt><dd>Validates available moves and detects wins and draws.</dd></div></dl>
+  <dl class="case-summary">
+    <div><dt>Project type</dt><dd>Early Python exercise</dd></div>
+    <div><dt>Implementation</dt><dd>Python board representation, a turn loop, move validation, and win/draw detection.</dd></div>
+    <div><dt>Evidence and scope</dt><dd>Validates available moves and detects wins and draws.</dd></div>
+  </dl>
   
   
     <section class="case-section"><h2>Interaction</h2><p>Squares are numbered from one to nine. The human plays X and chooses an available square. The computer plays O by choosing randomly from the spaces still open.</p></section><section class="case-section"><h2>Game logic</h2><p>The game checks rows, columns, and diagonals to detect a win and recognizes a draw when the board fills. The board, opponent logic, and turn loop are small enough to follow in one Python file.</p></section>
   
   
+  
+    <section class="case-section case-limitations">
+      <h2>Scope and limitations</h2>
+      <p>The computer chooses randomly from available squares; no search-based game strategy is implemented.</p>
+    </section>
+  
   <p class="case-tags">Python, Standard library, Command-line interface</p>
-  <div class="case-links">
-    <a href="https://github.com/Dishank25/python_project">Repository</a><a href="https://github.com/Dishank25/python_project/blob/main/TIC%20TAC%20TOE%20GAME/main.py">Read the game loop</a>
-    
-  </div>
+  
+    <section class="case-section case-sources">
+      <h2>Code and references</h2>
+      <div class="case-links">
+        <a href="https://github.com/Dishank25/python_project">Repository</a><a href="https://github.com/Dishank25/python_project/blob/main/TIC%20TAC%20TOE%20GAME/main.py">Read the game loop</a>
+        
+      </div>
+    </section>
+  
 </div>
 
   </section>
@@ -74,7 +89,7 @@
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-2">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=editorial-3">
 <div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="terminal-tic-tac-toe" hidden>
   <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">

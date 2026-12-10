@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#101f25">
   <title>SupportPilot — Dishank Jain</title>
   <meta name="description" content="A FastAPI support service that retrieves FAQs from ChromaDB and checks a similarity threshold before answering.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
-  <script src="../../static/portfolio/navigation.js?v=professional-2"></script>
+  <script src="../../static/portfolio/navigation.js?v=editorial-3"></script>
   <link rel="preload" href="../../static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-2">
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=editorial-3">
   <script defer src="../../static/portfolio/confidence.js"></script>
 </head>
 <body>
@@ -51,7 +51,11 @@
     
 <div class="project-detail">
   <p class="case-lead">A FastAPI support service that retrieves FAQs from ChromaDB and checks a similarity threshold before answering.</p>
-  <dl class="case-summary"><div><dt>Project type</dt><dd>Portfolio prototype</dd></div><div><dt>Evidence and scope</dt><dd>Weak matches take a fixed fallback path without calling the language model.</dd></div></dl>
+  <dl class="case-summary">
+    <div><dt>Project type</dt><dd>Portfolio prototype</dd></div>
+    <div><dt>My contribution</dt><dd>FastAPI request handling, ChromaDB retrieval and explicit threshold-based fallback behavior.</dd></div>
+    <div><dt>Evidence and scope</dt><dd>Weak matches take a fixed fallback path without calling the language model.</dd></div>
+  </dl>
   
     <img class="case-diagram" src="../../static/portfolio/assets/confidence-gate.svg" alt="" loading="lazy" width="640" height="330">
   
@@ -66,11 +70,22 @@
   <output for="gate-distance" id="gate-result" aria-live="polite">80% similarity score · Use the FAQ</output>
 </div>
 
+  
+    <section class="case-section case-limitations">
+      <h2>Scope and limitations</h2>
+      <p>The similarity threshold decides when generation runs; it does not verify the generated answer.</p><p>The interactive example illustrates the decision locally in the browser, without calling the service.</p>
+    </section>
+  
   <p class="case-tags">Python, FastAPI, ChromaDB, Embeddings</p>
-  <div class="case-links">
-    <a href="https://github.com/Dishank25/supportpilot">Repository</a><a href="https://github.com/Dishank25/supportpilot/blob/main/main.py">Trace the request</a><a href="https://github.com/Dishank25/supportpilot/blob/main/agents/retrieval_agent.py">Inspect the threshold</a>
-    
-  </div>
+  
+    <section class="case-section case-sources">
+      <h2>Code and references</h2>
+      <div class="case-links">
+        <a href="https://github.com/Dishank25/supportpilot">Repository</a><a href="https://github.com/Dishank25/supportpilot/blob/main/main.py">Trace the request</a><a href="https://github.com/Dishank25/supportpilot/blob/main/agents/retrieval_agent.py">Inspect the threshold</a>
+        
+      </div>
+    </section>
+  
 </div>
 
   </section>
@@ -83,7 +98,7 @@
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-2">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=editorial-3">
 <div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="supportpilot" hidden>
   <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">

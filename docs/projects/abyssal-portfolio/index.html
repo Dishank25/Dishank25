@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#101f25">
   <title>Abyssal Observatory — Dishank Jain</title>
   <meta name="description" content="A Python and Django portfolio with individual case studies and a static export for GitHub Pages.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
-  <script src="../../static/portfolio/navigation.js?v=professional-2"></script>
+  <script src="../../static/portfolio/navigation.js?v=editorial-3"></script>
   <link rel="preload" href="../../static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-2">
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=editorial-3">
   
 </head>
 <body>
@@ -51,17 +51,32 @@
     
 <div class="project-detail">
   <p class="case-lead">A Python and Django portfolio with individual case studies and a static export for GitHub Pages.</p>
-  <dl class="case-summary"><div><dt>Project type</dt><dd>Portfolio application</dd></div><div><dt>Evidence and scope</dt><dd>One structured content source powers the Django pages and their static edition.</dd></div></dl>
+  <dl class="case-summary">
+    <div><dt>Project type</dt><dd>Portfolio application</dd></div>
+    <div><dt>Implementation</dt><dd>Django routes, a shared content model, static export and the portfolio interface.</dd></div>
+    <div><dt>Evidence and scope</dt><dd>One structured content source powers the Django pages and their static edition.</dd></div>
+  </dl>
   
   
     <section class="case-section"><h2>Content and routing</h2><p>Every project has its own Django route. The homepage lists the studies and opens them directly. A single structured content file supplies the project summaries and detail pages.</p></section><section class="case-section"><h2>Static delivery</h2><p>A Django management command renders the same routes and gathers the artwork into a portable static site. The responsive interface keeps project evidence and career details prominent, with a restrained animated illustration and reduced-motion support.</p></section><section class="case-section"><h2>Visitor tools</h2><p>The floating robot answers visitors’ questions by searching the published portfolio in their browser. It can follow a question about a project back to the case study. Visitors can also switch between Abyss and Daylight in the menu and keep their preferred theme when they open another project.</p></section>
   
   
+  
+    <section class="case-section case-limitations">
+      <h2>Scope and limitations</h2>
+      <p>GitHub Pages serves the static export. Django runs separately for development and page generation.</p><p>Abby searches the published portfolio in the visitor’s browser; her answers are limited to that content.</p>
+    </section>
+  
   <p class="case-tags">Python, Django, Django templates, Static site generation</p>
-  <div class="case-links">
-    <a href="https://github.com/Dishank25/abyssal-portfolio">Django repository</a>
-    
-  </div>
+  
+    <section class="case-section case-sources">
+      <h2>Code and references</h2>
+      <div class="case-links">
+        <a href="https://github.com/Dishank25/abyssal-portfolio">Django repository</a>
+        
+      </div>
+    </section>
+  
 </div>
 
   </section>
@@ -74,7 +89,7 @@
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-2">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=editorial-3">
 <div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="abyssal-portfolio" hidden>
   <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">

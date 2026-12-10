@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#101f25">
   <title>Pet breed identification — Dishank Jain</title>
   <meta name="description" content="A pet-image API using GPT-4o Vision, input validation, and structured predictions.">
   <link rel="icon" type="image/svg+xml" href="../../static/portfolio/assets/manta-mark.svg">
-  <script src="../../static/portfolio/navigation.js?v=professional-2"></script>
+  <script src="../../static/portfolio/navigation.js?v=editorial-3"></script>
   <link rel="preload" href="../../static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../static/portfolio/site.css?v=professional-2">
+  <link rel="stylesheet" href="../../static/portfolio/site.css?v=editorial-3">
   
 </head>
 <body>
@@ -51,11 +51,21 @@
     
 <div class="project-detail">
   <p class="case-lead">A pet-image API using GPT-4o Vision, input validation, and structured predictions.</p>
-  <dl class="case-summary"><div><dt>Project type</dt><dd>Computer vision prototype</dd></div><div><dt>Evidence and scope</dt><dd>Low model-reported confidence returns an explicit unknown result.</dd></div></dl>
+  <dl class="case-summary">
+    <div><dt>Project type</dt><dd>Computer vision prototype</dd></div>
+    <div><dt>My contribution</dt><dd>A vision API prototype with image checks, JSON validation and an explicit unknown-result path.</dd></div>
+    <div><dt>Evidence and scope</dt><dd>Low model-reported confidence returns an explicit unknown result.</dd></div>
+  </dl>
   
   
     <section class="case-section"><h2>Prototype</h2><p>I prototyped a service that accepts a pet photo and asks GPT-4o Vision for a structured prediction.</p></section><section class="case-section"><h2>Validation and uncertainty</h2><p>I checked the image input, validated the model’s JSON, and mapped low reported confidence to an unknown result. A caller can handle that outcome directly instead of treating every prediction as a definite breed.</p></section>
   
+  
+  
+    <section class="case-section case-limitations">
+      <h2>Scope and limitations</h2>
+      <p>The service uses GPT-4o Vision and model-reported confidence for fallback. A calibrated breed-accuracy benchmark is not reported.</p>
+    </section>
   
   <p class="case-tags">GPT-4o Vision, Structured outputs, Input validation</p>
   
@@ -71,7 +81,7 @@
     </div>
   </footer>
   
-<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=professional-2">
+<link rel="stylesheet" href="../../static/portfolio/assistant.css?v=editorial-3">
 <div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="../../" data-project="breed-identification" hidden>
   <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="../../static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">
