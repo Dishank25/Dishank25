@@ -1,242 +1,147 @@
----
-layout: null
----
-{%- comment -%}
-The Django export supplies the page markup. Keep the existing public work history
-in place and read the current education list from the same file as the Django app.
-{%- endcomment -%}
-{%- capture previous_home -%}{% include portfolio-baseline.html %}{%- endcapture -%}
-{%- assign roles = previous_home | split: '<div class="positions">' | last | split: '<div class="education">' | first -%}
-{%- assign previous_guide = previous_home | split: '<script id="guide-data" type="application/json">' | last | split: '</script>' | first -%}
-{%- assign before_education = previous_guide | split: '"education": ' | first -%}
-{%- assign after_education = previous_guide | split: ', "contact": ' | last -%}
-{%- capture education -%}{% include_relative static/portfolio/education.json %}{%- endcapture -%}
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07151b">
+  <meta name="theme-color" content="#0d1c23">
   <title>Dishank Jain — AI Engineer</title>
-  <meta name="description" content="AI engineer in Noida building search, document extraction, and recommendation systems. Explore technical case studies, experience, and selected code.">
+  <meta name="description" content="AI engineer in Noida building search, document extraction, and recommendation systems. Explore project case studies, experience, and code.">
   <link rel="icon" type="image/svg+xml" href="static/portfolio/assets/manta-mark.svg">
-  <script src="static/portfolio/navigation.js"></script>
-  <link rel="stylesheet" href="static/portfolio/site.css?v=section-5">
-  
-  <link rel="preload" href="static/portfolio/assets/observatory-breathing.svg" as="image">
-  <script defer src="static/portfolio/site.js?v=section-5"></script>
-
+  <script src="static/portfolio/navigation.js?v=portfolio-4"></script>
+  <link rel="preload" href="static/portfolio/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/portfolio/site.css?v=portfolio-4">
+  <script defer src="static/portfolio/site.js?v=portfolio-4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <span class="observatory-mark" aria-hidden="true"><svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-</span>
+      <a class="observatory-mark" href="./#top" aria-label="Abyssal Observatory home"><svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+<span>Abyssal Observatory</span></a>
+      <nav class="desktop-nav" aria-label="Quick navigation">
+        <a href="./#work">My works</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#contact">Contact</a>
+      </nav>
       <div class="site-menu">
-        <button class="menu-toggle" type="button" popovertarget="site-menu-panel"
-                aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false">
-          <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
+        <button class="menu-toggle" type="button" popovertarget="site-menu-panel" aria-label="Menu" aria-controls="site-menu-panel" aria-expanded="false"><span>Menu</span><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span></button>
         <div class="menu-sheet" id="site-menu-panel" popover="auto">
           <nav class="main-nav" aria-label="Main navigation">
-            <a href="./#top">Home</a>
-            <a href="./#work">My works</a>
-            <a href="./#about">About</a>
-            <a href="./#experience">Experience</a>
-            <a href="./#skills">Skills</a>
-            <a href="./#contact">Contact</a>
-            <a href="https://github.com/Dishank25">GitHub</a>
+            <a href="./#top">Home</a><a href="./#work">My works</a><a href="./#experience">Experience</a><a href="./#about">About</a><a href="./#skills">Skills</a><a href="./#contact">Contact</a>
           </nav>
-          <fieldset class="theme-picker" hidden>
-            <legend>Theme</legend>
-            <label><input type="radio" name="appearance" value="abyss" checked> Abyss</label>
-            <label><input type="radio" name="appearance" value="daylight"> Daylight</label>
-          </fieldset>
+          <fieldset class="theme-picker" hidden><legend>Appearance</legend><label><input type="radio" name="appearance" value="abyss" checked> Abyss</label><label><input type="radio" name="appearance" value="daylight"> Daylight</label></fieldset>
         </div>
       </div>
     </div>
   </header>
   
-<main id="main">
-  <section id="top" class="descent" aria-labelledby="hero-title">
-    <div class="hero">
-      <div class="hero-art" aria-hidden="true">
-        <img src="static/portfolio/assets/observatory-breathing.svg" data-fallback="static/portfolio/assets/observatory.webp" alt="" width="1920" height="711" fetchpriority="high">
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="sunshaft" aria-hidden="true"></div>
-      <div class="particles" aria-hidden="true"></div>
-      <div class="hero-inner shell">
-        <div class="hero-copy">
-          <p class="hero-role">AI Engineer in Noida, India</p>
-          <h1 id="hero-title">Dishank <em>Jain.</em></h1>
-          <p class="hero-intro">I build AI systems that can show where an answer came from.</p>
-          <a class="action" href="#work">Explore my work</a>
-        </div>
-      </div>
-      <div class="depth-shade" aria-hidden="true"></div>
+<main id="main" class="portfolio-layout shell">
+  <aside class="identity-column" id="top" aria-labelledby="hero-title">
+    <div class="identity-inner">
+      <p class="eyebrow"><span class="identity-dot" aria-hidden="true"></span>AI Engineer · Noida, India</p>
+      <h1 id="hero-title">Dishank Jain</h1>
+      <p class="hero-lead">I build AI applications for search, document processing, and recommendations.</p>
+      <p class="hero-summary">Python and FastAPI services, evaluated retrieval systems, and practical tools for business users.</p>
+      <div class="identity-links"><a href="https://www.linkedin.com/in/dishankjain25/">LinkedIn</a><a href="https://github.com/Dishank25">GitHub</a></div>
+      <figure class="hero-visual"><picture><source media="(prefers-reduced-motion: reduce)" srcset="static/portfolio/assets/observatory.webp"><img src="static/portfolio/assets/observatory-breathing.svg" data-fallback="static/portfolio/assets/observatory.webp" alt="Dishank’s illustrated character in the Abyssal Observatory." width="1920" height="711"></picture><figcaption>Abyssal Observatory</figcaption></figure>
+      <nav class="section-nav" aria-label="On this page"><a href="#work"><span>01</span>My works</a><a href="#experience"><span>02</span>Experience</a><a href="#about"><span>03</span>About & skills</a><a href="#contact"><span>04</span>Get in touch</a></nav>
+      <p class="identity-note">Applied AI, with a clear path from input to outcome.</p>
     </div>
-  </section>
-  <div id="work" class="work-area">
-    <section class="work shell" aria-labelledby="work-title">
-      <div class="work-intro">
-        <h2 id="work-title">My <em>works.</em></h2>
-        <p>Explore my work in applied AI, Python, and mobile development. Each project explains the problem, the implementation, and the decisions behind it.</p>
-        <figure class="room">
-          <img src="static/portfolio/assets/signal-room.webp" width="1640" height="618" loading="lazy" alt="An illustrated deep-sea signal room overlooking a trail of underwater lamps.">
-        </figure>
+  </aside>
+  <div class="portfolio-content">
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="section-kicker">01 / Projects</p><h2 id="work-title">My works</h2></div><span class="section-count">09 projects</span></div>
+      <p class="section-intro">Search, structured documents, and recommendations. The decisions behind the systems I build.</p>
+      <div class="featured-projects">
+      
+        <article class="project featured-project" id="pawsupport">
+          <a class="project-link" href="projects/pawsupport/" aria-labelledby="project-title-pawsupport project-action-pawsupport">
+            <div class="project-heading"><div><p class="project-label">Retrieval and evaluation</p><h3 id="project-title-pawsupport">PawSupport</h3></div><span class="project-action" id="project-action-pawsupport">View project</span></div>
+            <p class="project-intro">A pet-care assistant that routes questions to approved FAQs using exact, semantic, and alias matching.</p>
+            <div class="project-detail-grid">
+              <figure class="project-preview"><img src="static/portfolio/assets/faq-routing.svg" alt="FAQ routing through exact, semantic, and alias matches." loading="lazy" width="640" height="330"><figcaption>System overview</figcaption></figure>
+              <dl class="project-evidence"><div><dt>My contribution</dt><dd>FAQ routing across exact, semantic and alias matches, with labeled offline evaluation.</dd></div><div><dt>Evidence & scope</dt><dd>Documented offline evaluation: 53/53 strict FAQ-key tests and 62/63 response-behavior tests passed.</dd></div></dl>
+            </div>
+            <div class="project-bottom"><div class="project-tags"><span>Python</span><span>FastAPI</span><span>Semantic search</span></div><span class="project-status">Portfolio prototype</span></div>
+          </a>
+        </article>
+      
+        <article class="project featured-project" id="supportpilot">
+          <a class="project-link" href="projects/supportpilot/" aria-labelledby="project-title-supportpilot project-action-supportpilot">
+            <div class="project-heading"><div><p class="project-label">Semantic search and APIs</p><h3 id="project-title-supportpilot">SupportPilot</h3></div><span class="project-action" id="project-action-supportpilot">View project</span></div>
+            <p class="project-intro">A FastAPI support service that retrieves FAQs from ChromaDB and checks a similarity threshold before answering.</p>
+            <div class="project-detail-grid">
+              <figure class="project-preview"><img src="static/portfolio/assets/confidence-gate.svg" alt="Retrieval decision between an answer and a fixed fallback." loading="lazy" width="640" height="330"><figcaption>System overview</figcaption></figure>
+              <dl class="project-evidence"><div><dt>My contribution</dt><dd>FastAPI request handling, ChromaDB retrieval and explicit threshold-based fallback behavior.</dd></div><div><dt>Evidence & scope</dt><dd>Weak matches take a fixed fallback path without calling the language model.</dd></div></dl>
+            </div>
+            <div class="project-bottom"><div class="project-tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span></div><span class="project-status">Portfolio prototype</span></div>
+          </a>
+        </article>
+      
+        <article class="project featured-project" id="veterinary-records">
+          <a class="project-link" href="projects/veterinary-records/" aria-labelledby="project-title-veterinary-records project-action-veterinary-records">
+            <div class="project-heading"><div><p class="project-label">Structured data</p><h3 id="project-title-veterinary-records">Veterinary document extraction</h3></div><span class="project-action" id="project-action-veterinary-records">View project</span></div>
+            <p class="project-intro">A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.</p>
+            <div class="project-detail-grid text-only">
+              
+              <dl class="project-evidence"><div><dt>My contribution</dt><dd>PDF record extraction, field validation and separate Excel exports for pet, treatment and follow-up data.</dd></div><div><dt>Evidence & scope</dt><dd>Validated record types are exported to separate Excel sheets for review.</dd></div></dl>
+            </div>
+            <div class="project-bottom"><div class="project-tags"><span>Python</span><span>FastAPI</span><span>PDF extraction</span></div><span class="project-status">Applied AI project</span></div>
+          </a>
+        </article>
+      
+        <article class="project featured-project" id="recommendations">
+          <a class="project-link" href="projects/recommendations/" aria-labelledby="project-title-recommendations project-action-recommendations">
+            <div class="project-heading"><div><p class="project-label">Applied machine learning</p><h3 id="project-title-recommendations">Product recommendations</h3></div><span class="project-action" id="project-action-recommendations">View project</span></div>
+            <p class="project-intro">A purchase-history recommender using cosine similarity and order-frequency ranking.</p>
+            <div class="project-detail-grid text-only">
+              
+              <dl class="project-evidence"><div><dt>My contribution</dt><dd>Customer-similarity retrieval, order-frequency ranking and exclusion of previously purchased products.</dd></div><div><dt>Evidence & scope</dt><dd>Order-frequency ranking reduces the influence of one-off bulk purchases and excludes products a customer has already purchased.</dd></div></dl>
+            </div>
+            <div class="project-bottom"><div class="project-tags"><span>Collaborative filtering</span><span>Cosine similarity</span><span>Ranking</span></div><span class="project-status">Applied ML project</span></div>
+          </a>
+        </article>
+      
       </div>
-      <div class="projects">
-        
-          <article class="project" id="pawsupport">
-            <a class="project-link" href="projects/pawsupport/" aria-labelledby="project-title-pawsupport project-action-pawsupport">
-              <p class="project-label">Retrieval and evaluation</p>
-              <h3 class="project-title" id="project-title-pawsupport">PawSupport</h3>
-              <p class="project-intro">A pet-care assistant that traces a customer’s question back to an approved FAQ.</p>
-              <span class="project-action" id="project-action-pawsupport">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="supportpilot">
-            <a class="project-link" href="projects/supportpilot/" aria-labelledby="project-title-supportpilot project-action-supportpilot">
-              <p class="project-label">Semantic search and APIs</p>
-              <h3 class="project-title" id="project-title-supportpilot">SupportPilot</h3>
-              <p class="project-intro">A support API with an explicit decision about when it has enough evidence to answer.</p>
-              <span class="project-action" id="project-action-supportpilot">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="abyssal-portfolio">
-            <a class="project-link" href="projects/abyssal-portfolio/" aria-labelledby="project-title-abyssal-portfolio project-action-abyssal-portfolio">
-              <p class="project-label">Python web development</p>
-              <h3 class="project-title" id="project-title-abyssal-portfolio">Abyssal Observatory</h3>
-              <p class="project-intro">The Django application behind this portfolio, with an animated GitHub profile and a static edition for GitHub Pages.</p>
-              <span class="project-action" id="project-action-abyssal-portfolio">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="veterinary-records">
-            <a class="project-link" href="projects/veterinary-records/" aria-labelledby="project-title-veterinary-records project-action-veterinary-records">
-              <p class="project-label">Structured data</p>
-              <h3 class="project-title" id="project-title-veterinary-records">Veterinary document extraction</h3>
-              <p class="project-intro">A FastAPI service that turns veterinary PDFs into a workbook with separate record types.</p>
-              <span class="project-action" id="project-action-veterinary-records">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="recommendations">
-            <a class="project-link" href="projects/recommendations/" aria-labelledby="project-title-recommendations project-action-recommendations">
-              <p class="project-label">Applied machine learning</p>
-              <h3 class="project-title" id="project-title-recommendations">Product recommendations</h3>
-              <p class="project-intro">A purchase-history recommender that distinguishes repeat demand from one unusually large order.</p>
-              <span class="project-action" id="project-action-recommendations">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="breed-identification">
-            <a class="project-link" href="projects/breed-identification/" aria-labelledby="project-title-breed-identification project-action-breed-identification">
-              <p class="project-label">Computer vision prototype</p>
-              <h3 class="project-title" id="project-title-breed-identification">Pet breed identification</h3>
-              <p class="project-intro">An image API that returns an explicit unknown result when the model has low confidence.</p>
-              <span class="project-action" id="project-action-breed-identification">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="job-portal">
-            <a class="project-link" href="projects/job-portal/" aria-labelledby="project-title-job-portal project-action-job-portal">
-              <p class="project-label">Flutter · Mobile development</p>
-              <h3 class="project-title" id="project-title-job-portal">Student &amp; Recruiter Job Portal</h3>
-              <p class="project-intro">A two-sided Flutter app for browsing openings, posting jobs or internships, and reviewing applications.</p>
-              <span class="project-action" id="project-action-job-portal">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="job-discovery">
-            <a class="project-link" href="projects/job-discovery/" aria-labelledby="project-title-job-discovery project-action-job-discovery">
-              <p class="project-label">Flutter · Candidate experience</p>
-              <h3 class="project-title" id="project-title-job-discovery">Flutter Job Discovery</h3>
-              <p class="project-intro">A related job-portal snapshot focused on skills onboarding, search filters, and the candidate’s application flow.</p>
-              <span class="project-action" id="project-action-job-discovery">View project</span>
-            </a>
-          </article>
-        
-          <article class="project" id="terminal-tic-tac-toe">
-            <a class="project-link" href="projects/terminal-tic-tac-toe/" aria-labelledby="project-title-terminal-tic-tac-toe project-action-terminal-tic-tac-toe">
-              <p class="project-label">Python · Game logic</p>
-              <h3 class="project-title" id="project-title-terminal-tic-tac-toe">Terminal Tic-Tac-Toe</h3>
-              <p class="project-intro">A standard-library Python game that lets a human play tic-tac-toe against a computer in the terminal.</p>
-              <span class="project-action" id="project-action-terminal-tic-tac-toe">View project</span>
-            </a>
-          </article>
-        
+      <div class="archive-heading"><h3>Also built & explored</h3><span>05 more</span></div>
+      <div class="project-archive">
+      
+        <article class="project" id="abyssal-portfolio"><a class="project-link" href="projects/abyssal-portfolio/" aria-labelledby="project-title-abyssal-portfolio project-action-abyssal-portfolio"><div><p class="project-label">Portfolio application</p><h3 id="project-title-abyssal-portfolio">Abyssal Observatory</h3><p class="project-intro">A Django portfolio with individual project studies, a static export, and an optional in-browser assistant.</p></div><span class="project-action" id="project-action-abyssal-portfolio">View project</span></a></article>
+      
+        <article class="project" id="breed-identification"><a class="project-link" href="projects/breed-identification/" aria-labelledby="project-title-breed-identification project-action-breed-identification"><div><p class="project-label">Computer vision prototype</p><h3 id="project-title-breed-identification">Pet breed identification</h3><p class="project-intro">A pet-image API using GPT-4o Vision, input validation, and structured predictions.</p></div><span class="project-action" id="project-action-breed-identification">View project</span></a></article>
+      
+        <article class="project" id="job-portal"><a class="project-link" href="projects/job-portal/" aria-labelledby="project-title-job-portal project-action-job-portal"><div><p class="project-label">Shared Flutter app snapshot</p><h3 id="project-title-job-portal">Student &amp; Recruiter Job Portal</h3><p class="project-intro">A shared Flutter app snapshot covering job search, opportunity posting, and applicant review.</p></div><span class="project-action" id="project-action-job-portal">View project</span></a></article>
+      
+        <article class="project" id="job-discovery"><a class="project-link" href="projects/job-discovery/" aria-labelledby="project-title-job-discovery project-action-job-discovery"><div><p class="project-label">Related Flutter app snapshot</p><h3 id="project-title-job-discovery">Flutter Job Discovery</h3><p class="project-intro">A related Flutter snapshot for skills onboarding, job filters, and candidate applications.</p></div><span class="project-action" id="project-action-job-discovery">View project</span></a></article>
+      
+        <article class="project" id="terminal-tic-tac-toe"><a class="project-link" href="projects/terminal-tic-tac-toe/" aria-labelledby="project-title-terminal-tic-tac-toe project-action-terminal-tic-tac-toe"><div><p class="project-label">Early Python exercise</p><h3 id="project-title-terminal-tic-tac-toe">Terminal Tic-Tac-Toe</h3><p class="project-intro">A terminal game built with Python’s standard library and a simple computer opponent.</p></div><span class="project-action" id="project-action-terminal-tic-tac-toe">View project</span></a></article>
+      
       </div>
     </section>
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><div><p class="section-kicker">02 / Background</p><h2 id="experience-title">Experience</h2></div></div>
+      <div class="positions"><article class="position"><p class="when">Jul 2026 – present</p><h3>Senior Executive, AI Consultant</h3><p class="company">Cosmo Ferrites · Cosmo First Group</p><p class="position-body">I work on applied AI adoption and prototype tools for business users. I bring a developer’s perspective to conversations about which problems are worth solving and what a useful result would look like.</p></article><article class="position"><p class="when">Nov 2025 – Jun 2026</p><h3>Junior AI / Generative AI Engineer</h3><p class="company">Zigly Pet Care and Cosmo Films · Cosmo First Group</p><p class="position-body">I worked as a junior engineer across two Cosmo First Group businesses. The role gave me hands-on experience with Python services, applied machine learning, and evaluating model outputs before handing them to a user.</p></article><article class="position"><p class="when">Jul – Dec 2024</p><h3>Software Developer, Flutter</h3><p class="company">Lloyd Group of Institutions</p><p class="position-body">I built reusable Flutter widgets in Dart, managed application state with Provider, and connected authentication flows to REST APIs. That work taught me to treat the interface and its underlying service as one user experience.</p></article><article class="position"><p class="when">May – Jun 2024</p><h3>AI / Machine Learning Intern</h3><p class="company">Ethical Edufabrica Pvt. Ltd.</p><p class="position-body">I explored and cleaned datasets with pandas and NumPy, selected features, and evaluated scikit-learn models. Working through those steps gave me a foundation in understanding inputs before choosing a model.</p></article></div>
+      <div class="education"><h3>Education</h3><ul><li><span>2020 – 2024</span><div>B.Tech in Computer Science and Engineering<small>United College of Engineering and Research, Greater Noida</small></div></li><li><span>Exchange</span><div>Student exchange program<small>Thailand</small></div></li></ul></div>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-title"><div class="section-heading"><div><p class="section-kicker">03 / Perspective</p><h2 id="about-title">About me</h2></div></div><div class="about-body"><p>I started with datasets and Flutter screens. Working on both gave me a habit I still use. I follow an input all the way to the person who gets the result. In a support assistant, that means opening the source FAQ behind a reply. In a recommendation engine, it means checking why a product reached the top.</p><p>I’m based in Noida. My engineering work spans search, document extraction, recommendations, and computer vision. I currently work in AI consulting, bringing those engineering habits to conversations with business users.</p></div>
+      <div class="skills" id="skills"><h3>Technical toolkit</h3><div class="skill-list"><article><h4>Retrieval and evaluation</h4><p>Embeddings, Semantic search, ChromaDB, RAG, Offline evaluation</p></article><article><h4>Python applications</h4><p>Python, FastAPI, Django, Pydantic, Streamlit, REST APIs, Git</p></article><article><h4>Machine learning and data</h4><p>pandas, NumPy, scikit-learn, Collaborative filtering, Cosine similarity</p></article><article><h4>Interface development</h4><p>Flutter, Dart, Provider, BLoC, REST integrations</p></article></div></div>
+    </section>
+    <section class="contact section" id="contact" aria-labelledby="contact-title"><div class="section-heading"><div><p class="section-kicker">04 / Contact</p><h2 id="contact-title">Get in touch</h2></div></div><p>If you’re building an AI product around search, structured documents, or recommendations, I’d enjoy hearing what a good answer needs to look like for your users.</p><div class="contact-links"><a href="https://www.linkedin.com/in/dishankjain25/">LinkedIn</a><a href="https://github.com/Dishank25">GitHub</a></div></section>
   </div>
-  <section class="about band" id="about" aria-labelledby="about-title">
-    <div class="shell about-grid">
-      <div><h2 id="about-title">From screens <em>to search.</em></h2></div>
-      <div class="about-body">
-        <p>I started with datasets and Flutter screens. Working on both gave me a habit I still use. I follow an input all the way to the person who gets the result. In a support assistant, that means opening the source FAQ behind a reply. In a recommendation engine, it means checking why a product reached the top.</p><p>I’m based in Noida. My engineering work spans search, document extraction, recommendations, and computer vision. I currently work in AI consulting, bringing those engineering habits to conversations with business users.</p>
-      </div>
-    </div>
-  </section>
-  <section class="experience shell band" id="experience" aria-labelledby="experience-title">
-    <div class="section-head">
-      <h2 id="experience-title"><em>Experience.</em></h2>
-    </div>
-    <div class="positions">{{ roles }}<div class="education">
-        <h3>Education</h3>
-        <ul>
-          
-            <li><span>2020 – 2024</span><div>B.Tech in Computer Science and Engineering<small>United College of Engineering and Research, Greater Noida</small></div></li>
-          
-            <li><div>Student exchange program<small>Thailand</small></div></li>
-          
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="skills band" id="skills" aria-labelledby="skills-title">
-    <div class="shell skills-grid">
-      <div><h2 id="skills-title">My <em>toolkit.</em></h2></div>
-      <div class="skill-list">
-        <article><h3>Retrieval and evaluation</h3><p>I use embeddings, semantic search, and ChromaDB to find relevant source material. Labeled queries and expected FAQ identifiers make retrieval behavior testable.</p></article><article><h3>Python applications</h3><p>I use Django to render this portfolio and FastAPI to build REST services. I validate structured data with Pydantic and build interfaces with Streamlit. Git and structured logging help me trace changes and inspect requests.</p></article><article><h3>Machine learning and data</h3><p>I use pandas and NumPy to prepare data, scikit-learn for machine learning, and cosine similarity and ranking for collaborative filtering.</p></article><article><h3>Interface development</h3><p>I’ve built Flutter applications in Dart, using Provider for state management and REST integrations for authentication.</p></article>
-      </div>
-    </div>
-  </section>
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-cover" aria-hidden="true"></div>
-    <div class="shell contact-inner">
-      <h2 id="contact-title">Get in <em>touch.</em></h2>
-      <p>If you’re building an AI product around search, structured documents, or recommendations, I’d enjoy hearing what a good answer needs to look like for your users.</p>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/dishankjain25/">LinkedIn</a><a href="https://github.com/Dishank25">GitHub</a>
-      </div>
-    </div>
-  </section>
 </main>
 
-  <footer>
-    <div class="shell">
-      <a class="brand" href="./#top">
-        <svg viewBox="0 0 46 34" fill="none" aria-hidden="true"><path d="M2 13.5C11 14 18.2 9.5 23.4 3.5C28 10.6 35.8 14.2 44 13.5C37.8 17.5 33.8 22.2 30.4 27C27.7 25.9 25.6 24.1 23.7 21.6L21.4 31L19.5 21.5C17.7 24 15.4 25.7 12.9 26.5C11.3 22.2 6.1 16.3 2 13.5Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="m8.4 15.2 11.7 3.6 3.2-9.1 3.7 9.1 10.9-3.4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-<span>Dishank Jain</span>
-      </a>
-      <a class="return" href="#top">Back to the surface</a>
-    </div>
-  </footer>
+  <footer><div class="shell"><span>Designed around the work. Built with Django.</span><a href="#top">Back to top</a></div></footer>
   
-<link rel="stylesheet" href="static/portfolio/assistant.css?v=abby-4">
-<div class="guide-dock" data-guide data-state="docked" data-home="./" data-project="" hidden>
-  <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s robo assistant">
+<link rel="stylesheet" href="static/portfolio/assistant.css?v=portfolio-4">
+<div class="guide-dock" data-guide data-state="docked" data-auto-flight="false" data-home="./" data-project="" hidden>
+  <button type="button" class="guide-launch" aria-haspopup="dialog" aria-controls="guide-panel" aria-expanded="false" aria-label="Chat with Abby, Dishank’s portfolio assistant">
     <img class="guide-bot" src="static/portfolio/assets/observatory-guide.webp" alt="" width="58" height="58">
     <span class="guide-launch-text" aria-hidden="true">Ask Abby</span>
   </button>
   <section class="guide-panel" id="guide-panel" role="dialog" aria-labelledby="guide-title" hidden>
     <header class="guide-head">
       <img class="guide-emblem" src="static/portfolio/assets/observatory-guide.webp" alt="" width="48" height="48">
-      <div><h2 id="guide-title">Abby</h2><p>Dishank’s robo assistant</p></div>
+      <div><h2 id="guide-title">Abby</h2><p>Dishank’s portfolio assistant</p></div>
       <button class="guide-close" type="button" aria-label="Close chat with Abby"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </header>
     <div class="guide-scroll" tabindex="0" role="region" aria-label="Conversation">
@@ -253,9 +158,9 @@ in place and read the current education list from the same file as the Django ap
     </form>
   </section>
 </div>
-<script id="guide-data" type="application/json">{{ before_education }}"education": {{ education }}, "contact": {{ after_education }}</script>
-<script defer src="static/portfolio/concierge-engine.js?v=abby-4"></script>
-<script defer src="static/portfolio/chat-ui.js?v=abby-4"></script>
+<script id="guide-data" type="application/json">{"name": "Dishank Jain", "role": "AI Engineer", "location": "Noida, India", "hero": {"lead": "I build AI applications for search, document processing, and recommendations.", "summary": "Python and FastAPI services, evaluated retrieval systems, and practical tools for business users."}, "about": {"paragraphs": ["I started with datasets and Flutter screens. Working on both gave me a habit I still use. I follow an input all the way to the person who gets the result. In a support assistant, that means opening the source FAQ behind a reply. In a recommendation engine, it means checking why a product reached the top.", "I\u2019m based in Noida. My engineering work spans search, document extraction, recommendations, and computer vision. I currently work in AI consulting, bringing those engineering habits to conversations with business users."]}, "experience": [{"company": "Cosmo Ferrites \u00b7 Cosmo First Group", "title": "Senior Executive, AI Consultant", "dates": "Jul 2026 \u2013 present", "body": "I work on applied AI adoption and prototype tools for business users. I bring a developer\u2019s perspective to conversations about which problems are worth solving and what a useful result would look like."}, {"company": "Zigly Pet Care and Cosmo Films \u00b7 Cosmo First Group", "title": "Junior AI / Generative AI Engineer", "dates": "Nov 2025 \u2013 Jun 2026", "body": "I worked as a junior engineer across two Cosmo First Group businesses. The role gave me hands-on experience with Python services, applied machine learning, and evaluating model outputs before handing them to a user."}, {"company": "Lloyd Group of Institutions", "title": "Software Developer, Flutter", "dates": "Jul \u2013 Dec 2024", "body": "I built reusable Flutter widgets in Dart, managed application state with Provider, and connected authentication flows to REST APIs. That work taught me to treat the interface and its underlying service as one user experience."}, {"company": "Ethical Edufabrica Pvt. Ltd.", "title": "AI / Machine Learning Intern", "dates": "May \u2013 Jun 2024", "body": "I explored and cleaned datasets with pandas and NumPy, selected features, and evaluated scikit-learn models. Working through those steps gave me a foundation in understanding inputs before choosing a model."}], "projects": [{"id": "pawsupport", "title": "PawSupport", "category": "Retrieval and evaluation", "intro": "A pet-care assistant that routes questions to approved FAQs using exact, semantic, and alias matching.", "paragraphs": ["Customers can ask about the same policy in different words. I built a router that tries an exact FAQ match, a semantic match, and an alias lookup. When it finds a suitable FAQ, the language model can rephrase the approved answer.", "To check the router, I used a labeled offline test set. Each answerable example points to its expected FAQ identifier. The evaluation can catch a persuasive reply that came from the wrong policy. Other examples check whether the system declines a question outside its scope."], "tags": ["Python", "FastAPI", "Semantic search", "Offline evaluation"], "links": [{"label": "Repository", "url": "https://github.com/Dishank25/ZiglyPawSupport"}, {"label": "Read the evaluation", "url": "https://github.com/Dishank25/ZiglyPawSupport/blob/main/evaluation/run_evaluation.py"}, {"label": "See the test cases", "url": "https://github.com/Dishank25/ZiglyPawSupport/blob/main/evaluation/test_cases_v1_strict.json"}], "diagram": "assets/faq-routing.svg", "featured": true, "status": "Portfolio prototype", "result": "Documented offline evaluation: 53/53 strict FAQ-key tests and 62/63 response-behavior tests passed.", "sections": [{"heading": "Problem", "paragraphs": ["Customers can ask about the same policy in different words."]}, {"heading": "Routing approach", "paragraphs": ["I built a router that tries an exact FAQ match, a semantic match, and an alias lookup. When it finds a suitable FAQ, the language model can rephrase the approved answer."]}, {"heading": "Offline evaluation", "paragraphs": ["To check the router, I used a labeled offline test set. Each answerable example points to its expected FAQ identifier. The evaluation can catch a persuasive reply that came from the wrong policy. Other examples check whether the system declines a question outside its scope."]}], "contribution_label": "My contribution", "contribution": "FAQ routing across exact, semantic and alias matches, with labeled offline evaluation.", "limitations": ["Evaluation covers the labeled offline test set. Performance on new policies requires separate evaluation."]}, {"id": "supportpilot", "title": "SupportPilot", "category": "Semantic search and APIs", "intro": "A FastAPI support service that retrieves FAQs from ChromaDB and checks a similarity threshold before answering.", "paragraphs": ["A request enters through FastAPI. A rule-based agent labels the intent, and ChromaDB returns three candidate FAQs. The retrieval agent turns the closest result\u2019s cosine distance into a score and checks it against a threshold.", "A strong match supplies context for the language model. A weak match takes a fixed fallback path and skips the generation call. Separating retrieval from response generation makes that decision easy to trace in the code."], "tags": ["Python", "FastAPI", "ChromaDB", "Embeddings"], "links": [{"label": "Repository", "url": "https://github.com/Dishank25/supportpilot"}, {"label": "Trace the request", "url": "https://github.com/Dishank25/supportpilot/blob/main/main.py"}, {"label": "Inspect the threshold", "url": "https://github.com/Dishank25/supportpilot/blob/main/agents/retrieval_agent.py"}], "diagram": "assets/confidence-gate.svg", "demo": "confidence", "featured": true, "status": "Portfolio prototype", "result": "Weak matches take a fixed fallback path without calling the language model.", "sections": [{"heading": "Request and retrieval", "paragraphs": ["A request enters through FastAPI. A rule-based agent labels the intent, and ChromaDB returns three candidate FAQs. The retrieval agent turns the closest result\u2019s cosine distance into a score and checks it against a threshold."]}, {"heading": "Fallback behavior", "paragraphs": ["A strong match supplies context for the language model. A weak match takes a fixed fallback path and skips the generation call. Separating retrieval from response generation makes that decision easy to trace in the code."]}], "contribution_label": "My contribution", "contribution": "FastAPI request handling, ChromaDB retrieval and explicit threshold-based fallback behavior.", "limitations": ["The similarity threshold decides when generation runs; it does not verify the generated answer.", "The interactive example illustrates the decision locally in the browser, without calling the service."]}, {"id": "abyssal-portfolio", "title": "Abyssal Observatory", "category": "Python web development", "intro": "A Django portfolio with individual project studies, a static export, and an optional in-browser assistant.", "paragraphs": ["Every project has its own Django route. The homepage lists the studies and opens them directly. A single structured content file supplies the project summaries and detail pages.", "A Django management command renders the same routes and gathers the artwork into a portable static site. The responsive interface keeps project evidence and career details prominent, with a restrained animated illustration and reduced-motion support.", "The floating robot answers visitors\u2019 questions by searching the published portfolio in their browser. It can follow a question about a project back to the case study. Visitors can also switch between Abyss and Daylight in the menu and keep their preferred theme when they open another project."], "tags": ["Python", "Django", "Django templates", "Static site generation"], "links": [{"label": "Django repository", "url": "https://github.com/Dishank25/abyssal-portfolio"}], "featured": false, "status": "Portfolio application", "result": "One structured content source powers the Django pages and their static edition.", "sections": [{"heading": "Content and routing", "paragraphs": ["Every project has its own Django route. The homepage lists the studies and opens them directly. A single structured content file supplies the project summaries and detail pages."]}, {"heading": "Static delivery", "paragraphs": ["A Django management command renders the same routes and gathers the artwork into a portable static site. The responsive interface keeps project evidence and career details prominent, with a restrained animated illustration and reduced-motion support."]}, {"heading": "Visitor tools", "paragraphs": ["The floating robot answers visitors\u2019 questions by searching the published portfolio in their browser. It can follow a question about a project back to the case study. Visitors can also switch between Abyss and Daylight in the menu and keep their preferred theme when they open another project."]}], "contribution_label": "Implementation", "contribution": "Django routes, a shared content model, static export and the portfolio interface.", "limitations": ["GitHub Pages serves the static export. Django runs separately for development and page generation.", "Abby searches the published portfolio in the visitor\u2019s browser; her answers are limited to that content."]}, {"id": "veterinary-records", "title": "Veterinary document extraction", "category": "Structured data", "intro": "A FastAPI pipeline that extracts and validates pet, treatment, and follow-up records from veterinary PDFs.", "paragraphs": ["A veterinary document can hold a pet\u2019s details, its treatment, and its next follow-up in the same file. I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."], "tags": ["Python", "FastAPI", "PDF extraction", "Structured outputs"], "links": [], "featured": true, "status": "Applied AI project", "result": "Validated record types are exported to separate Excel sheets for review.", "sections": [{"heading": "Problem", "paragraphs": ["A veterinary document can hold a pet\u2019s details, its treatment, and its next follow-up in the same file."]}, {"heading": "Implementation and review", "paragraphs": ["I built a service that extracts those records, validates the fields, and writes each record type to its own Excel sheet. The structure lets a reviewer inspect a follow-up without reading the whole PDF again."]}], "contribution_label": "My contribution", "contribution": "PDF record extraction, field validation and separate Excel exports for pet, treatment and follow-up data.", "limitations": ["The exported workbook supports review against the original PDF. Field validation checks the output structure; extraction accuracy is not benchmarked in this case study."]}, {"id": "recommendations", "title": "Product recommendations", "category": "Applied machine learning", "intro": "A purchase-history recommender using cosine similarity and order-frequency ranking.", "paragraphs": ["I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought. Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."], "tags": ["Collaborative filtering", "Cosine similarity", "Ranking"], "links": [], "featured": true, "status": "Applied ML project", "result": "Order-frequency ranking reduces the influence of one-off bulk purchases and excludes products a customer has already purchased.", "sections": [{"heading": "Retrieval approach", "paragraphs": ["I used cosine similarity to find customers with similar purchase histories, then collected products their peers had bought."]}, {"heading": "Ranking decision", "paragraphs": ["Ranking by quantity gave occasional bulk purchases too much influence. I switched the ranking signal to order frequency and excluded anything the customer had already purchased."]}], "contribution_label": "My contribution", "contribution": "Customer-similarity retrieval, order-frequency ranking and exclusion of previously purchased products.", "limitations": ["This case study describes the development approach; it does not claim production uplift. The underlying customer data is not published."]}, {"id": "breed-identification", "title": "Pet breed identification", "category": "Computer vision prototype", "intro": "A pet-image API using GPT-4o Vision, input validation, and structured predictions.", "paragraphs": ["I prototyped a service that accepts a pet photo and asks GPT-4o Vision for a structured prediction. I checked the image input, validated the model\u2019s JSON, and mapped low reported confidence to an unknown result. A caller can handle that outcome directly instead of treating every prediction as a definite breed."], "tags": ["GPT-4o Vision", "Structured outputs", "Input validation"], "links": [], "featured": false, "status": "Computer vision prototype", "result": "Low model-reported confidence returns an explicit unknown result.", "sections": [{"heading": "Prototype", "paragraphs": ["I prototyped a service that accepts a pet photo and asks GPT-4o Vision for a structured prediction."]}, {"heading": "Validation and uncertainty", "paragraphs": ["I checked the image input, validated the model\u2019s JSON, and mapped low reported confidence to an unknown result. A caller can handle that outcome directly instead of treating every prediction as a definite breed."]}], "contribution_label": "My contribution", "contribution": "A vision API prototype with image checks, JSON validation and an explicit unknown-result path.", "limitations": ["The service uses GPT-4o Vision and model-reported confidence for fallback. A calibrated breed-accuracy benchmark is not reported."]}, {"id": "job-portal", "title": "Student \u0026 Recruiter Job Portal", "category": "Flutter \u00b7 Mobile development", "intro": "A shared Flutter app snapshot covering job search, opportunity posting, and applicant review.", "paragraphs": ["A student can move from search to an opening and start an application. A separate recruiter flow collects the role, skills, and screening questions for a job or internship posting. Recruiters can also open a list of applicants to review.", "This repository hosts a shared app snapshot originally committed by an109. Its dependency configuration connects the screens to repositories, use cases, and BLoCs. Listings and applications need access to the configured backend."], "tags": ["Flutter", "Dart", "BLoC", "REST APIs"], "links": [{"label": "Repository", "url": "https://github.com/Dishank25/Job-Portal"}, {"label": "Opportunity posting form", "url": "https://github.com/Dishank25/Job-Portal/blob/main/lib/views/post_opportunities/presentation/views/post_opportunity_screen.dart"}, {"label": "Original app snapshot", "url": "https://github.com/Dishank25/Job-Portal/commit/d0c63d5458af34687316fe92be18caa91d13bb0b"}], "related": {"id": "job-discovery", "title": "Flutter Job Discovery"}, "featured": false, "status": "Shared Flutter app snapshot", "result": "Student and recruiter flows connect to repositories, use cases, and BLoCs.", "sections": [{"heading": "Student and recruiter flows", "paragraphs": ["A student can move from search to an opening and start an application. A separate recruiter flow collects the role, skills, and screening questions for a job or internship posting. Recruiters can also open a list of applicants to review."]}, {"heading": "Architecture and ownership", "paragraphs": ["This repository hosts a shared app snapshot originally committed by an109. Its dependency configuration connects the screens to repositories, use cases, and BLoCs. Listings and applications need access to the configured backend."]}], "contribution_label": "Attribution", "contribution": "Shared Flutter application snapshot, originally committed by an109. This study documents its flows and architecture.", "limitations": ["Live listings and applications require access to the configured backend."]}, {"id": "job-discovery", "title": "Flutter Job Discovery", "category": "Flutter \u00b7 Candidate experience", "intro": "A related Flutter snapshot for skills onboarding, job filters, and candidate applications.", "paragraphs": ["The candidate\u2019s signup flow groups skills and subskills by domain. When looking for a role, the candidate can set location and work-experience filters, then open the job details.", "This snapshot shares code with the Student \u0026 Recruiter Job Portal. Its candidate flow exposes a useful state transition: the job details screen listens for the application result while a dedicated BLoC handles the submission event. Live listings and submissions depend on the configured backend."], "tags": ["Flutter", "Dart", "BLoC", "Dio"], "links": [{"label": "Repository", "url": "https://github.com/Dishank25/rishabh6363-jobflutter-448f346c9d38"}, {"label": "Skills onboarding", "url": "https://github.com/Dishank25/rishabh6363-jobflutter-448f346c9d38/blob/Jobportalmain/lib/views/detailed_signup_student/presentation/views/signup_your_skills_view.dart"}, {"label": "Job application BLoC", "url": "https://github.com/Dishank25/rishabh6363-jobflutter-448f346c9d38/blob/Jobportalmain/lib/views/job_related/presentation/bloc/job_apply_bloc/job_apply_bloc.dart"}], "related": {"id": "job-portal", "title": "Student \u0026 Recruiter Job Portal"}, "featured": false, "status": "Related Flutter app snapshot", "result": "A dedicated BLoC handles application submissions and exposes their result to the interface.", "sections": [{"heading": "Candidate workflow", "paragraphs": ["The candidate\u2019s signup flow groups skills and subskills by domain. When looking for a role, the candidate can set location and work-experience filters, then open the job details."]}, {"heading": "Shared code and application state", "paragraphs": ["This snapshot shares code with the Student \u0026 Recruiter Job Portal. Its candidate flow exposes a useful state transition: the job details screen listens for the application result while a dedicated BLoC handles the submission event. Live listings and submissions depend on the configured backend."]}], "contribution_label": "Attribution", "contribution": "A related Flutter application snapshot sharing code with the Student \u0026 Recruiter Job Portal.", "limitations": ["The two Flutter case studies cover related snapshots of the same application. Listings and submissions require its configured backend."]}, {"id": "terminal-tic-tac-toe", "title": "Terminal Tic-Tac-Toe", "category": "Python \u00b7 Game logic", "intro": "A terminal game built with Python\u2019s standard library and a simple computer opponent.", "paragraphs": ["Squares are numbered from one to nine. The human plays X and chooses an available square. The computer plays O by choosing randomly from the spaces still open.", "The game checks rows, columns, and diagonals to detect a win and recognizes a draw when the board fills. The board, opponent logic, and turn loop are small enough to follow in one Python file."], "tags": ["Python", "Standard library", "Command-line interface"], "links": [{"label": "Repository", "url": "https://github.com/Dishank25/python_project"}, {"label": "Read the game loop", "url": "https://github.com/Dishank25/python_project/blob/main/TIC%20TAC%20TOE%20GAME/main.py"}], "featured": false, "status": "Early Python exercise", "result": "Validates available moves and detects wins and draws.", "sections": [{"heading": "Interaction", "paragraphs": ["Squares are numbered from one to nine. The human plays X and chooses an available square. The computer plays O by choosing randomly from the spaces still open."]}, {"heading": "Game logic", "paragraphs": ["The game checks rows, columns, and diagonals to detect a win and recognizes a draw when the board fills. The board, opponent logic, and turn loop are small enough to follow in one Python file."]}], "contribution_label": "Implementation", "contribution": "Python board representation, a turn loop, move validation, and win/draw detection.", "limitations": ["The computer chooses randomly from available squares; no search-based game strategy is implemented."]}], "skills": [{"title": "Retrieval and evaluation", "body": "I use embeddings, semantic search, and ChromaDB to find relevant source material. Labeled queries and expected FAQ identifiers make retrieval behavior testable.", "tools": ["Embeddings", "Semantic search", "ChromaDB", "RAG", "Offline evaluation"]}, {"title": "Python applications", "body": "I use Django to render this portfolio and FastAPI to build REST services. I validate structured data with Pydantic and build interfaces with Streamlit. Git and structured logging help me trace changes and inspect requests.", "tools": ["Python", "FastAPI", "Django", "Pydantic", "Streamlit", "REST APIs", "Git"]}, {"title": "Machine learning and data", "body": "I use pandas and NumPy to prepare data, scikit-learn for machine learning, and cosine similarity and ranking for collaborative filtering.", "tools": ["pandas", "NumPy", "scikit-learn", "Collaborative filtering", "Cosine similarity"]}, {"title": "Interface development", "body": "I\u2019ve built Flutter applications in Dart, using Provider for state management and REST integrations for authentication.", "tools": ["Flutter", "Dart", "Provider", "BLoC", "REST integrations"]}], "education": [{"kind": "degree", "title": "B.Tech in Computer Science and Engineering", "institution": "United College of Engineering and Research, Greater Noida", "date": "2020 \u2013 2024"}, {"kind": "exchange", "title": "Student exchange program", "institution": "Thailand", "date": ""}], "contact": {"body": "If you\u2019re building an AI product around search, structured documents, or recommendations, I\u2019d enjoy hearing what a good answer needs to look like for your users.", "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/dishankjain25/"}, {"label": "GitHub", "url": "https://github.com/Dishank25"}]}}</script>
+<script defer src="static/portfolio/concierge-engine.js?v=professional-1"></script>
+<script defer src="static/portfolio/chat-ui.js?v=professional-1"></script>
 
 </body>
 </html>
